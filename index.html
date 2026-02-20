@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kenya Health Facilities — Nairobi</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div id="header">
+    <div id="header-left">
+      <span id="header-icon">🏥</span>
+      <div>
+        <h1>Health Facilities</h1>
+        <p>Nairobi City County</p>
+      </div>
+    </div>
+    <div id="header-right">
+      <span id="total-badge">— facilities</span>
+    </div>
+  </div>
+
+  <!-- METRICS BAR -->
+  <div id="metrics-bar">
+    <div class="metric-card" data-type="National Referral Hospital">
+      <span class="metric-emoji">🏛️</span>
+      <span class="metric-count" id="m-national">0</span>
+      <span class="metric-label">National Referral</span>
+    </div>
+    <div class="metric-card" data-type="District Hospital">
+      <span class="metric-emoji">🏨</span>
+      <span class="metric-count" id="m-district">0</span>
+      <span class="metric-label">District Hospital</span>
+    </div>
+    <div class="metric-card" data-type="Health Centre">
+      <span class="metric-emoji">🩺</span>
+      <span class="metric-count" id="m-centre">0</span>
+      <span class="metric-label">Health Centre</span>
+    </div>
+    <div class="metric-card" data-type="Dispensary">
+      <span class="metric-emoji">💊</span>
+      <span class="metric-count" id="m-dispensary">0</span>
+      <span class="metric-label">Dispensary</span>
+    </div>
+    <div class="metric-card" data-type="Medical Clinic">
+      <span class="metric-emoji">🩻</span>
+      <span class="metric-count" id="m-clinic">0</span>
+      <span class="metric-label">Medical Clinic</span>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div id="filter-bar">
+    <!-- Search -->
+    <div id="search-wrapper">
+      <span id="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search facility name…" />
+      <button id="search-btn" onclick="applySearch()">Search</button>
+      <button id="clear-btn" onclick="clearAll()" title="Clear all filters">✕ Clear</button>
+    </div>
+    <!-- Dropdowns -->
+    <select id="filter-type" onchange="applyFilters()">
+      <option value="">All Types</option>
+      <option>National Referral Hospital</option>
+      <option>District Hospital</option>
+      <option>Health Centre</option>
+      <option>Dispensary</option>
+      <option>Medical Clinic</option>
+    </select>
+    <select id="filter-owner" onchange="applyFilters()">
+      <option value="">All Owners</option>
+    </select>
+    <select id="filter-county" onchange="applyFilters()">
+      <option value="">All Counties</option>
+    </select>
+    <select id="filter-const" onchange="applyFilters()">
+      <option value="">All Constituencies</option>
+    </select>
+  </div>
+
+  <!-- MAP -->
+  <div id="map"></div>
+
+  <!-- LEGEND -->
+  <div id="legend">
+    <div class="legend-title">FACILITY TYPE</div>
+    <div class="legend-row"><span class="ldot" style="background:#c0392b"></span>National Referral Hospital</div>
+    <div class="legend-row"><span class="ldot" style="background:#e67e22"></span>District Hospital</div>
+    <div class="legend-row"><span class="ldot" style="background:#27ae60"></span>Health Centre</div>
+    <div class="legend-row"><span class="ldot" style="background:#2980b9"></span>Dispensary</div>
+    <div class="legend-row"><span class="ldot" style="background:#8e44ad"></span>Medical Clinic</div>
+  </div>
+
+  <!-- RESULT COUNT PILL -->
+  <div id="result-pill">Showing all facilities</div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
